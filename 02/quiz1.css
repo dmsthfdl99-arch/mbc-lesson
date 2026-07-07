@@ -1,0 +1,25 @@
+/* 전체선택자 */
+* {
+    margin: 0;
+    padding: 0;
+ }
+
+
+/* 그룹선택자 */
+/* 태그선택자 */
+/* 아이디선택자 */
+
+#container {
+    width: 1000px;
+    height: 500px;
+    background-color: #eee;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+/* 클래스선택자 */
+/* 하위선택자 */
+/* 자식선택자 */
+/* 형제선택자 */
+/* 인접선택자 */

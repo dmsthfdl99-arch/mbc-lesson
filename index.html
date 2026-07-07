@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ilovehamster</title>
+    <link rel="icon" href="./01/img/twemoji_hamster.svg" type="image/svg+xml" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("./01/img/back7.gif"), url("./01/img/back.jpg");
+        background-size: 500px auto, cover;
+        background-repeat: repeat, no-repeat;
+        background-attachment: fixed, fixed;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding-top: 35px;
+        overflow-x: hidden;
+        cursor: none; /* 기본 커서 숨김 */
+      }
+
+      /* 링크 및 버튼에서도 커서가 커스텀 날개 이미지를 가리지 않도록 고정 */
+      a, button {
+        cursor: none !important;
+      }
+
+      h1, h2 {
+        color: #fff;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      img {
+        display: block;
+        margin: 15px 0;
+        border-radius: 15px;
+      }
+
+      /* ----------------------------------------------------
+         💖 [ 왼쪽 html 메모보드1]
+      ------------------------------------------------------- */
+      .memo-board {
+        position: fixed;        
+        left: 40px;             
+        top: 120px;             
+        width: 320px;           
+        height: 425px;         
+        background-image: url("./01/img/backmemo8.jpg"); 
+        background-size: cover;  
+        background-position: center;
+        background-repeat: no-repeat;
+        border: none; 
+        border-radius: 16px;    
+        padding: 65px 30px 30px 30px; 
+        box-shadow: 0px 8px 25px rgba(255, 182, 193, 0.5); 
+        z-index: 100;           
+        overflow-y: scroll;
+        -ms-overflow-style: none; 
+        scrollbar-width: none;  
+      }
+
+      .memo-board::-webkit-scrollbar {
+        display: none; 
+      }
+
+      .memo-board:hover {
+        scrollbar-width: auto; 
+      }
+      .memo-board:hover::-webkit-scrollbar {
+        display: block; 
+        width: 6px;     
+      }
+      .memo-board::-webkit-scrollbar-thumb {
+        background-color: rgba(255, 182, 193, 0.6); 
+        border-radius: 10px;
+      }
+
+      /* ----------------------------------------------------
+         🩵 [ 오른쪽 css 메모보드2]
+      ------------------------------------------------------- */
+      .memo-board-right {
+        position: fixed;        
+        right: 40px;            /* 💡 오른쪽 벽에 붙이기! */
+        top: 120px;             
+        width: 320px;           
+        height: 425px;         
+        
+        /* ⚠️ 배경 이미지는 솔 님이 원하시는 파일명으로 매칭해서 고치셔요! */
+        background-image: url("./01/img/backmemo7.jpg"); 
+        background-size: cover;  
+        background-position: center;
+        background-repeat: no-repeat;
+        
+        border: none; 
+        border-radius: 16px;    
+        padding: 65px 30px 30px 30px; 
+        box-shadow: 0px 8px 25px rgba(182, 210, 255, 0.5); /* 우측은 하늘색 빛 그림자 */
+        z-index: 100;           
+        
+        /* 똑같이 반응형 스크롤바 세팅 */
+        overflow-y: scroll;
+        -ms-overflow-style: none; 
+        scrollbar-width: none;  
+      }
+      .memo-board-right::-webkit-scrollbar {
+        display: none;
+      }
+      .memo-board-right:hover {
+        scrollbar-width: auto;
+      }
+      .memo-board-right:hover::-webkit-scrollbar {
+        display: block;
+        width: 6px;
+      }
+      .memo-board-right::-webkit-scrollbar-thumb {
+        background-color: rgba(182, 210, 255, 0.6);
+        border-radius: 10px;
+      }
+
+      /* 두 메모보드 통합 타이틀/링크 스타일 공용 사용 */
+      .memo-title {
+       font-size: 1.1rem;
+       color: #ff8ec4;
+       font-weight: 900;
+       text-align: center;  /* 💡 글씨를 정중앙으로 보냅니다! */
+       margin-bottom: 20px;
+       text-shadow: 1px 1px 0px #fff;
+       }
+
+      .memo-link {
+       display: flex;
+       align-items: center;
+       justify-content: center; /* 💡 가로축 정중앙 정렬! */
+       text-decoration: none;
+       background-image: url("./01/img/backmemo5.jpg"); 
+       background-size: 100% 100%; 
+       background-position: center;
+       background-repeat: no-repeat;
+       width: 100%;
+       height: 65px;               
+  
+  /* 🛠️ [수정포인트] 좌우 여백을 똑같이 20px로 맞춰서 글씨를 정중앙으로 강제 고정! */
+  padding: 0 20px;     
+  
+  margin-bottom: 8px;
+  color: #4a7a4a;             
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-align: center;      /* 💡 글씨 자체도 중앙 정렬! */
+  transition: all 0.2s ease;
+}
+
+      .memo-link:hover {
+        transform: scale(1.05) rotate(-1deg); 
+        filter: drop-shadow(0px 4px 8px rgba(255, 182, 193, 0.5)); 
+      }
+
+      /* ----------------------------------------------------
+         🍎 [새로운 미니 과제 메모패드] (중앙 카드뉴스 윗동네 안착!)
+      ------------------------------------------------------- */
+      .mini-task-pad {
+        width: 320px;
+        height: 180px;
+        background-color: rgba(255, 255, 255, 0.9); /* 은은한 연유 하얀색 */
+        border: 3px dashed #ffb6c1; /* 핑크 점선 테두리 */
+        border-radius: 15px;
+        padding: 15px;
+        margin: 20px 0; /* 카드뉴스 배너들과의 위아래 간격 정돈 */
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.05);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .mini-pad-title {
+        font-size: 0.95rem;
+        color: #ff4565;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      /* 미니패드 전용 제출용 링크 버튼 */
+      .mini-pad-link {
+        display: inline-block;
+        text-decoration: none;
+        background-color: #ff8ec4;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        box-shadow: 2px 2px 0px #ffccd5;
+        transition: transform 0.2s ease;
+      }
+      .mini-pad-link:hover {
+        transform: scale(1.05);
+      }
+
+      /* ----------------------------------------------------
+         📌 메인 알맹이 정중앙 정렬 (기존 스펙 그대로 사수!)
+      ------------------------------------------------------- */
+      .work-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        margin-top: 20px;
+        margin-bottom: 60px;
+        width: 100%; 
+      }
+
+      .work-item {
+        text-decoration: none;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.3s ease;
+      }
+
+      .work-item:hover {
+        transform: scale(1.05);
+      }
+
+      .work-item p {
+        margin-top: 10px;
+        font-size: 1.1rem;
+      }
+
+      #mouse-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      /* ⚡ 창 줄어들 때 대피 패치 */
+      @media (max-width: 1200px) {
+        .memo-board, .memo-board-right {
+          position: relative;    
+          left: 0;               
+          right: 0;
+          top: 0;                
+          width: 320px;          
+          height: 425px;
+          margin: 10px auto;     
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="mouse-canvas"></canvas>
+
+    <div class="memo-board">
+      <div class="memo-title">❤ html&css ❤</div>
+      <a href="./선택자연습.html" target="_blank" class="memo-link">❤ html ❤ </a>
+      <a href="./동적클래스.html" target="_blank" class="memo-link">❤ </a>
+      <a href="#" class="memo-link">❤ </a>
+      <a href="#" class="memo-link">❤ </a>
+    </div>
+
+    <div class="memo-board-right">
+      <div class="memo-title">❤ other ❤</div>
+      <a href="#" class="memo-link">❤ </a>
+      <a href="#" class="memo-link">❤ </a>
+      <a href="#" class="memo-link">❤ </a>
+    </div>
+
+    <h1>이은솔의 홈페이지</h1>
+
+    <img src="./01/img/welcome.gif" alt="인사" width="300" />
+    <img src="./01/img/kitty.gif" alt="키티" width="200" />
+
+    <div class="mini-task-pad">
+      <div class="mini-pad-title">📌recent </div>
+      <p style="font-size: 0.8rem; color: #666; margin-bottom: 10px;">❤ homework ❤ </p>
+      <a href="./01/img/cafebanner_recreate.html" target="_blank" class="mini-pad-link"> banner </a>
+      <!-- <a href="./01/img/quiz5.html" target="_blank" class="mini-pad-link"> html  </a>
+       여기다 링크 더 걸거면 이 양식으로 넣기 -->
+    </div>
+
+    <div class="work-container">
+      <a href="01/img/card view.html" target="_blank" class="work-item">
+        <img src="./01/img/bunny.gif" alt="토끼" width="150" />
+        <p>📁 카드뉴스 </p>
+      </a>
+
+      <a href="./01/img/ex2-22.html" target="_blank" class="work-item">
+        <img src="./01/img/princess.gif" alt="물개" width="150" />
+        <p>💻 (수정중) </p>
+      </a>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("mouse-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      const mouse = { x: undefined, y: undefined };
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const starImg = new Image();
+      starImg.src = "./01/img/h6.gif";
+      const wingImg = new Image();
+      wingImg.src = "./01/img/wing.gif";
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        for (let i = 0; i < 9; i++) {
+          particles.push(new Particle());
+        }
+      });
+      window.addEventListener("mousedown", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        for (let i = 0; i < 30; i++) {
+          particles.push(new Particle(true));
+        }
+      });
+
+      class Particle {
+        constructor(isClick = false) {
+          this.x = mouse.x;
+          this.y = mouse.y;
+          this.size = isClick
+            ? Math.random() * 40 + 30
+            : Math.random() * 30 + 20;
+
+          const speedMultiplier = 8;
+          this.speedX = (Math.random() - 0.4) * speedMultiplier;
+          this.speedY = (Math.random() - 0.4) * speedMultiplier;
+          this.opacity = 1;
+          this.isClick = isClick;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.opacity -= 0.01;
+          this.speedX *= 0.88;
+          this.speedY *= 0.88;
+          if (this.size > 0.5) {
+            this.size -= this.isClick ? 1.0 : 0.7;
+          }
+        }
+
+        draw() {
+          if (this.opacity <= 0) return;
+
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          if (starImg.complete && starImg.naturalWidth !== 0) {
+            ctx.drawImage(
+              starImg,
+              this.x - this.size / 2,
+              this.y - this.size / 2,
+              this.size,
+              this.size,
+            );
+          } else {
+            ctx.fillStyle = "#FFF700";
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+          if (particles[i].opacity <= 0) {
+            particles.splice(i, 1);
+            i--;
+          }
+        }
+        if (
+          mouse.x !== undefined &&
+          wingImg.complete &&
+          wingImg.naturalWidth !== 0
+        ) {
+          const wingSize = 120;
+          ctx.drawImage(
+            wingImg,
+            mouse.x - wingSize / 2,
+            mouse.y - wingSize / 2,
+            wingSize,
+            wingSize,
+          );
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ilovehamster</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("./back3.gif"), url("./back.jpg");
+        background-size:
+          300px auto,
+          cover;
+        background-position: center, center;
+        background-repeat: repeat, no-repeat;
+        background-attachment: fixed, fixed;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding-top: 35px;
+        overflow-x: hidden;
+
+      
+        cursor: none;
+      }
+
+    
+      a,
+      button {
+        cursor: none !important;
+      }
+
+      h1,
+      h2 {
+        color: #fff;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      img {
+        display: block;
+        margin: 15px 0;
+        border-radius: 15px;
+      }
+
+      .work-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        margin-top: 20px;
+        margin-bottom: 60px;
+      }
+
+      .work-item {
+        text-decoration: none;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.3s ease;
+      }
+
+      .work-item:hover {
+        transform: scale(1.05);
+      }
+
+      .work-item p {
+        margin-top: 10px;
+        font-size: 1.1rem;
+      }
+      #mouse-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="mouse-canvas"></canvas>
+
+
+
+
+-->
+    <h1>이은솔의 홈페이지</h1>
+    <h2>( •̀ ω •́ )hi</h2>
+
+    <img src="./welcome.gif" alt="인사" width="300" />
+    <img src="./kitty.gif" alt="키티" width="200" />
+
+    <div class="work-container">
+      <a href="./card view.html" target="_blank" class="work-item">
+        <img src="./bunny.gif" width="150" />
+        <p>📁 카드뉴스 보러가기!</p>
+      </a>
+
+      <a href="./.gif" target="_blank" class="work-item">
+        <img src="./princess.gif" width="150" />
+        <p>💻 웹(수정중)보러가기</p>
+      </a>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("mouse-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      const mouse = { x: undefined, y: undefined };
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const starImg = new Image();
+      starImg.src = "./h6.gif";
+      const wingImg = new Image();
+      wingImg.src = "./wing.gif";
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        for (let i = 0; i < 9; i++) {
+          particles.push(new Particle());
+        }
+      });
+      window.addEventListener("mousedown", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        for (let i = 0; i < 30; i++) {
+          particles.push(new Particle(true));
+        }
+      });
+
+      class Particle {
+        constructor(isClick = false) {
+          this.x = mouse.x;
+          this.y = mouse.y;
+          this.size = isClick
+            ? Math.random() * 40 + 30
+            : Math.random() * 30 + 20;
+
+          const speedMultiplier = isClick ? 8 : 8;
+          this.speedX = (Math.random() - 0.4) * speedMultiplier;
+          this.speedY = (Math.random() - 0.4) * speedMultiplier;
+          this.opacity = 1;
+          this.isClick = isClick;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.opacity -= 0.01;
+          this.speedX *= 0.88;
+          this.speedY *= 0.88;
+          if (this.size > 0.5) {
+            this.size -= this.isClick ? 1.0 : 0.7;
+          }
+        }
+
+        draw() {
+          if (this.opacity <= 0) return;
+
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          if (starImg.complete && starImg.naturalWidth !== 0) {
+            ctx.drawImage(
+              starImg,
+              this.x - this.size / 2,
+              this.y - this.size / 2,
+              this.size,
+              this.size,
+            );
+          } else {
+
+            ctx.fillStyle = "#FFF700";
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+          if (particles[i].opacity <= 0) {
+            particles.splice(i, 1);
+            i--;
+          }
+        }
+        if (
+          mouse.x !== undefined &&
+          wingImg.complete &&
+          wingImg.naturalWidth !== 0
+        ) {
+          const wingSize = 120;
+          ctx.drawImage(
+            wingImg,
+            mouse.x - wingSize / 2,
+            mouse.y - wingSize / 2,
+            wingSize,
+            wingSize,
+          );
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    </script>
+  </body>
+</html>
